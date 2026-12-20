@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
   scroll-behavior: smooth;
@@ -357,9 +361,9 @@ figure img {
 
 .ribbon .band {
   position: absolute;
-  left: -5%;
-  top: calc(50% - 1.35rem);
-  width: 110%;
+  left: 50%;
+  top: 50%;
+  width: 120%;
   background: var(--band);
   color: #F0E8FF;
   font-size: 0.9rem;
@@ -372,11 +376,11 @@ figure img {
 }
 
 .ribbon .a {
-  transform: rotate(-2.6deg);
+  transform: translate(-50%, -50%) rotate(-2.6deg);
 }
 
 .ribbon .b {
-  transform: rotate(2.6deg);
+  transform: translate(-50%, -50%) rotate(2.6deg);
   background: var(--deep);
 }
 
@@ -389,7 +393,7 @@ figure img {
 .ribbon .tr-group {
   display: flex;
   flex: none;
-  min-width: 100vw;
+  min-width: 120vw;
   justify-content: space-around;
 }
 
@@ -556,6 +560,7 @@ button.row {
 }
 
 .logo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1037,6 +1042,132 @@ dialog img[data-loading='true'] {
   opacity: 0;
 }
 
+/* Contact Modal Form */
+dialog.contact-dialog {
+  width: min(92vw, 34rem);
+  padding: 1.5rem;
+}
+
+.contact-dialog .bar {
+  margin-bottom: 0.4rem;
+}
+
+.contact-dialog .bar h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  flex: 1 1 12rem;
+}
+
+.contact-dialog .cm-sub {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin: 0 0 1.25rem;
+}
+
+.cm-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.cm-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cm-field label {
+  margin-bottom: 0;
+}
+
+.cm-field input,
+.cm-field textarea {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 0.9rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cm-field input {
+  min-height: 44px;
+}
+
+.cm-field textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+  line-height: 1.55;
+}
+
+.cm-field input::placeholder,
+.cm-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.cm-field input:focus-visible,
+.cm-field textarea:focus-visible {
+  border-color: var(--soft);
+}
+
+.sr-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.cm-actions button[type='submit'] {
+  cursor: pointer;
+  font: inherit;
+}
+
+.cm-actions button[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.cm-status {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  font-size: 0.93rem;
+  border: 1px solid var(--edge);
+  background: var(--glass);
+}
+
+.cm-status.is-success {
+  border-color: rgba(116, 227, 166, 0.55);
+  background: rgba(54, 179, 114, 0.14);
+}
+
+.cm-status.is-error {
+  border-color: rgba(244, 132, 152, 0.55);
+  background: rgba(227, 74, 110, 0.14);
+}
+
+.cm-status a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 /* Pointer-reactive glass glare surface setup */
 [data-tilt] {
   position: relative;
@@ -1073,7 +1204,8 @@ dialog img[data-loading='true'] {
     filter: brightness(1.1);
   }
 
-  .row.cert:hover {
+  .row.cert:hover,
+  .tool:hover {
     border-color: var(--soft);
   }
 
@@ -1136,6 +1268,27 @@ dialog img[data-loading='true'] {
   figure {
     max-width: 22rem;
     margin: 0 auto;
+  }
+
+  .ribbon {
+    height: 8.5rem;
+  }
+
+  .ribbon .band {
+    font-size: 0.85rem;
+    padding: 0.5rem 0;
+  }
+
+  .ribbon .a {
+    transform: translate(-50%, -50%) rotate(-2.2deg);
+  }
+
+  .ribbon .b {
+    transform: translate(-50%, -50%) rotate(2.2deg);
+  }
+
+  .ribbon .tr-group span {
+    margin-right: 2.2rem;
   }
 
   .job,
@@ -1310,7 +1463,12 @@ dialog img[data-loading='true'] {
   }
 
   .row.cert,
-  .tool,
+  .tool {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
   .cols > div,
   .panel,
   .pa2,
@@ -1349,15 +1507,7 @@ dialog img[data-loading='true'] {
     opacity: 1;
   }
 
-  /* Scroll-reactive ribbon parallax + 2x seamless marquee (-50%) */
-  .ribbon .a {
-    transform: translate3d(calc(var(--ribbon-shift, 0px) * -1), 0, 0) rotate(-2.6deg);
-  }
-
-  .ribbon .b {
-    transform: translate3d(var(--ribbon-shift, 0px), 0, 0) rotate(2.6deg);
-  }
-
+  /* Seamless 2x marquee (-50%) */
   .ribbon .a .tr {
     animation: mql 42s linear infinite;
   }

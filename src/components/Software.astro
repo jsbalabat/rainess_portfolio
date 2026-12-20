@@ -25,16 +25,14 @@ import { softwareGroups } from '../data/portfolio';
           <h3 class="grp">{group.title}</h3>
           <div class="tools">
             {group.tools.map((tool) => (
-              <div class="tool" data-tilt>
+              <div class="tool">
                 <span class="logo">
                   {tool.kind === 'image' ? (
                     <Image
                       src={tool.logo}
                       alt={tool.logoAlt}
-                      width={84}
-                      height={84}
                       loading="lazy"
-                      format="webp"
+                      format="png"
                       style={`object-fit:contain;padding:${tool.logoPadding}`}
                     />
                   ) : tool.svgKey === 'notion' ? (

@@ -19,7 +19,6 @@
   --nav-pill: rgba(194, 164, 244, 0.22);
   --nav-pill-edge: rgba(194, 164, 244, 0.42);
   --scroll-y: 0;
-  --ribbon-shift: 0px;
   color-scheme: dark;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);

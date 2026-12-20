@@ -17,17 +17,15 @@ import { experience } from '../data/portfolio';
     <div class="rows rows--spaced">
       {
         experience.map((entry) => (
-          <div class="row row--block" data-tilt>
+          <div class="row row--block">
             <div class="job">
               <div class="cj">
                 <span class="logo lg">
                   <Image
                     src={entry.logo}
                     alt={entry.logoAlt}
-                    width={96}
-                    height={96}
                     loading="lazy"
-                    format="webp"
+                    format="png"
                     style={`object-fit:contain;padding:${entry.logoPadding}`}
                   />
                 </span>

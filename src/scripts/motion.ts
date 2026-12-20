@@ -80,7 +80,6 @@ function onScrollFrame(): void {
     const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
     root.style.setProperty('--scroll-y', progress.toFixed(4));
-    root.style.setProperty('--ribbon-shift', `${(scrollY * 0.08).toFixed(1)}px`);
   }
 }
 
