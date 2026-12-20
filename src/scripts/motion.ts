@@ -3,13 +3,15 @@ const root = doc.documentElement;
 const nav = doc.querySelector<HTMLElement>('nav');
 const navList = doc.querySelector<HTMLUListElement>('nav ul');
 const navPill = doc.querySelector<HTMLElement>('.nav-pill');
-const navLinks = Array.from(doc.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
+const navLinks = Array.from(doc.querySelectorAll<HTMLAnchorElement>('nav ul a[href^="#"]'));
 const reduceMotion =
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const PILL_BASE_WIDTH = 100;
 let activeLink: HTMLAnchorElement | null = null;
 let scrollTicking = false;
+let pillScrollTicking = false;
 
 function positionNavPill(link: HTMLAnchorElement | null): void {
   if (!navPill || !navList) return;
@@ -20,9 +22,23 @@ function positionNavPill(link: HTMLAnchorElement | null): void {
   const listRect = navList.getBoundingClientRect();
   const linkRect = link.getBoundingClientRect();
   const x = linkRect.left - listRect.left + navList.scrollLeft;
+  const scale = linkRect.width / PILL_BASE_WIDTH;
   navPill.style.setProperty('--pill-x', `${x.toFixed(1)}px`);
-  navPill.style.setProperty('--pill-w', `${linkRect.width.toFixed(1)}px`);
+  navPill.style.setProperty('--pill-s', scale.toFixed(4));
   navPill.classList.add('visible');
+}
+
+function centerNavLinkInList(link: HTMLAnchorElement): void {
+  if (!navList || navList.scrollWidth <= navList.clientWidth + 1) return;
+  const listRect = navList.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  const linkLeftInScroll = linkRect.left - listRect.left + navList.scrollLeft;
+  const targetLeft = linkLeftInScroll - (navList.clientWidth - linkRect.width) / 2;
+  const maxScroll = navList.scrollWidth - navList.clientWidth;
+  navList.scrollTo({
+    left: Math.max(0, Math.min(maxScroll, targetLeft)),
+    behavior: reduceMotion ? 'auto' : 'smooth',
+  });
 }
 
 function setActiveNav(sectionId: string | null): void {
@@ -31,7 +47,6 @@ function setActiveNav(sectionId: string | null): void {
 
   for (const link of navLinks) {
     const isMatch = targetHref !== null && link.getAttribute('href') === targetHref;
-    link.classList.toggle('active', isMatch);
     if (isMatch) {
       link.setAttribute('aria-current', 'location');
       matched = link;
@@ -40,8 +55,12 @@ function setActiveNav(sectionId: string | null): void {
     }
   }
 
+  const changed = matched !== activeLink;
   activeLink = matched;
   positionNavPill(matched);
+  if (changed && matched) {
+    centerNavLinkInList(matched);
+  }
 }
 
 function onScrollFrame(): void {
@@ -74,10 +93,17 @@ function handleScroll(): void {
 
 onScrollFrame();
 window.addEventListener('scroll', handleScroll, { passive: true });
-window.addEventListener(
-  'resize',
+window.addEventListener('resize', () => positionNavPill(activeLink), { passive: true });
+
+navList?.addEventListener(
+  'scroll',
   () => {
-    positionNavPill(activeLink);
+    if (pillScrollTicking) return;
+    pillScrollTicking = true;
+    requestAnimationFrame(() => {
+      pillScrollTicking = false;
+      positionNavPill(activeLink);
+    });
   },
   { passive: true }
 );
@@ -137,13 +163,25 @@ if ('IntersectionObserver' in window && navLinks.length > 0) {
 }
 
 if (!reduceMotion) {
-  // Staggered section reveals via IntersectionObserver
   if ('IntersectionObserver' in window) {
+    root.classList.add('js');
+
+    // Pause off-screen looping animations (.ribbon, portrait float, gradient shimmer)
+    const animEls = doc.querySelectorAll<HTMLElement>('[data-anim]');
+    const animObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
+        }
+      },
+      { rootMargin: '80px 0px 80px 0px' }
+    );
+    animEls.forEach((el) => animObserver.observe(el));
+
+    // Staggered section reveals
     const revealEls = doc.querySelectorAll<HTMLElement>(
       '.hero .lede,.hero .btns,section>.wrap>h2,.sub,.rows>.row,.cols>div,.pa2,.grp,.tool,.panel,.grads img,.ci li,.sc>*'
     );
-    root.classList.add('js');
-
     const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -152,12 +190,12 @@ if (!reduceMotion) {
           revealObserver.unobserve(el);
           const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
           const idx = siblings.indexOf(el);
-          el.style.transitionDelay = `${Math.min(Math.max(idx, 0), 7) * 70}ms`;
+          el.style.transitionDelay = `${Math.min(Math.max(idx, 0), 7) * 60}ms`;
           requestAnimationFrame(() => el.classList.add('in'));
           window.setTimeout(() => {
             el.classList.remove('rv', 'in');
             el.style.transitionDelay = '';
-          }, 1600);
+          }, 1200);
         }
       },
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
@@ -169,35 +207,49 @@ if (!reduceMotion) {
     });
   }
 
-  // Pointer-reactive glass card 3D tilt + specular glare (--mx / --my)
+  // Single delegated pointer handler for 3D tilt + specular glare (--mx / --my)
   const finePointer =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (finePointer) {
-    const tiltEls = doc.querySelectorAll<HTMLElement>('[data-tilt]');
     const maxTilt = 3;
+    let activeTilt: HTMLElement | null = null;
 
-    tiltEls.forEach((el) => {
-      el.addEventListener('pointermove', (e: PointerEvent) => {
-        const rect = el.getBoundingClientRect();
+    const resetTilt = (el: HTMLElement) => {
+      el.classList.remove('is-tilting');
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    };
+
+    doc.addEventListener(
+      'pointermove',
+      (e: PointerEvent) => {
+        const target = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tilt]') : null;
+        if (activeTilt && activeTilt !== target) {
+          resetTilt(activeTilt);
+          activeTilt = null;
+        }
+        if (!target) return;
+        activeTilt = target;
+        const rect = target.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - py) * maxTilt * 2;
-        const ry = (px - 0.5) * maxTilt * 2;
-        el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-        el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-        el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-        el.classList.add('is-tilting');
-      });
+        target.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        target.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        target.style.setProperty('--rx', `${((0.5 - py) * maxTilt * 2).toFixed(2)}deg`);
+        target.style.setProperty('--ry', `${((px - 0.5) * maxTilt * 2).toFixed(2)}deg`);
+        target.classList.add('is-tilting');
+      },
+      { passive: true }
+    );
 
-      el.addEventListener('pointerleave', () => {
-        el.classList.remove('is-tilting');
-        el.style.removeProperty('--rx');
-        el.style.removeProperty('--ry');
-      });
+    doc.addEventListener('pointerleave', () => {
+      if (activeTilt) {
+        resetTilt(activeTilt);
+        activeTilt = null;
+      }
     });
   }
 }

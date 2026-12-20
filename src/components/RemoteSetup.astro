@@ -1,5 +1,5 @@
 ---
-import { remoteSetupSection } from '../data/portfolio';
+import { equipmentRows } from '../data/portfolio';
 ---
 
 <section id="remote">
@@ -11,9 +11,12 @@ import { remoteSetupSection } from '../data/portfolio';
           <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
         </svg>
       </span>
-      {remoteSetupSection.heading}
+      Ready to Work Remotely
     </h2>
-    <p class="sub">{remoteSetupSection.subtitle}</p>
+    <p class="sub">
+      A dedicated home office, two laptops and two internet providers, so a power or connection
+      problem doesn’t stop a deadline.
+    </p>
     <div class="two">
       <div class="panel" data-tilt>
         <h3 class="ic">
@@ -23,18 +26,19 @@ import { remoteSetupSection } from '../data/portfolio';
               <path d="M12 7v5l3 2"></path>
             </svg>
           </span>
-          {remoteSetupSection.tzPanel.heading}
+          Check Your Time Zone
         </h3>
-        <label for="tz">{remoteSetupSection.tzPanel.label}</label>
+        <label for="tz">Where is your team based?</label>
         <div class="sel">
           <select id="tz">
-            <option value={remoteSetupSection.tzPanel.defaultZone}>
-              {remoteSetupSection.tzPanel.defaultZoneLabel}
-            </option>
+            <option value="America/Los_Angeles">U.S. Pacific</option>
           </select>
         </div>
         <p class="out" aria-live="polite" id="res">Philippine Time is UTC+8.</p>
-        <p class="note">{remoteSetupSection.tzPanel.note}</p>
+        <p class="note">
+          Cagayan de Oro time (Philippine Time, UTC+8). I’m flexible on hours for U.S., Australian
+          and other time zones.
+        </p>
       </div>
 
       <div class="panel" data-tilt>
@@ -45,19 +49,21 @@ import { remoteSetupSection } from '../data/portfolio';
               <path d="M2 20h20"></path>
             </svg>
           </span>
-          {remoteSetupSection.equipmentPanel.heading}
+          Equipment and Connection
         </h3>
         <table>
-          {
-            remoteSetupSection.equipmentPanel.rows.map((row) => (
-              <tr>
-                <th scope="row">{row.label}</th>
-                <td>{row.value}</td>
-              </tr>
-            ))
-          }
+          <tbody>
+            {
+              equipmentRows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))
+            }
+          </tbody>
         </table>
-        <p class="note">{remoteSetupSection.equipmentPanel.note}</p>
+        <p class="note">Speeds are the average of my own speed tests on both connections.</p>
       </div>
     </div>
   </div>

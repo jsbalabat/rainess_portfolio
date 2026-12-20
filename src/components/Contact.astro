@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { contactSection, siteMeta } from '../data/portfolio';
+import avatarLinkedin from '../assets/avatar-linkedin.jpg';
+import { siteMeta } from '../data/portfolio';
 ---
 
 <section id="contact" class="cs">
   <div class="wrap">
     <div class="gt">
       <div>
-        <h2>{contactSection.heading}</h2>
+        <h2 data-anim>Get in Touch.</h2>
         <div class="dots" aria-hidden="true"></div>
       </div>
       <ul class="ci">
@@ -27,11 +28,11 @@ import { contactSection, siteMeta } from '../data/portfolio';
             <circle cx="12" cy="10" r="2.5"></circle>
           </svg>
           <div>
-            <h3>{contactSection.locationTitle}</h3>
+            <h3>Location</h3>
             <p>
-              {contactSection.locationLines[0]}
+              Cagayan de Oro City, Philippines
               <br />
-              {contactSection.locationLines[1]}
+              Philippine Time (UTC+8)
             </p>
           </div>
         </li>
@@ -52,7 +53,7 @@ import { contactSection, siteMeta } from '../data/portfolio';
             ></path>
           </svg>
           <div>
-            <h3>{contactSection.phoneTitle}</h3>
+            <h3>Phone</h3>
             <p><a href={siteMeta.phoneHref}>{siteMeta.phoneDisplay}</a></p>
           </div>
         </li>
@@ -72,7 +73,7 @@ import { contactSection, siteMeta } from '../data/portfolio';
             <path d="M3 7l9 6 9-6"></path>
           </svg>
           <div>
-            <h3>{contactSection.mailTitle}</h3>
+            <h3>Mail</h3>
             <p><a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a></p>
           </div>
         </li>
@@ -93,7 +94,7 @@ import { contactSection, siteMeta } from '../data/portfolio';
             <path d="M19 8v6M16 11h6"></path>
           </svg>
           <div>
-            <h3>{contactSection.followTitle}</h3>
+            <h3>Follow Me</h3>
             <p class="soc">
               <a
                 class="dot"
@@ -103,7 +104,7 @@ import { contactSection, siteMeta } from '../data/portfolio';
                 aria-label="LinkedIn profile"
               >
                 <Image
-                  src={contactSection.linkedinAvatar}
+                  src={avatarLinkedin}
                   alt=""
                   width={80}
                   height={80}
@@ -120,18 +121,23 @@ import { contactSection, siteMeta } from '../data/portfolio';
       </ul>
     </div>
     <div class="sc">
-      <h3>{contactSection.conversationHeading}</h3>
-      <p>{contactSection.conversationCopy}</p>
-      <div class="btns">
-        <a class="btn p" href={contactSection.primaryCta.href}>{contactSection.primaryCta.label}</a>
-        <a
-          class="btn s"
-          href={contactSection.secondaryCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {contactSection.secondaryCta.label}
-        </a>
+      <h3>Start a Conversation.</h3>
+      <div>
+        <p>
+          I’m looking for a remote paralegal, legal assistant or legal researcher role. Send me a
+          message and I’ll reply promptly.
+        </p>
+        <div class="btns">
+          <a class="btn p" href={`mailto:${siteMeta.email}`}>Email me</a>
+          <a
+            class="btn s"
+            href={siteMeta.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View LinkedIn
+          </a>
+        </div>
       </div>
     </div>
   </div>

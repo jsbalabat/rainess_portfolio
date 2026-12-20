@@ -1,16 +1,16 @@
 ---
 import { getImage } from 'astro:assets';
-import { heroData, navItems, siteMeta } from '../data/portfolio';
+import portraitHero from '../assets/portrait-hero.webp';
+import { navItems, siteMeta } from '../data/portfolio';
 import '../styles/tokens.css';
 import '../styles/main.css';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
   ?.env;
 const vercelHost = env?.VERCEL_PROJECT_PRODUCTION_URL || env?.VERCEL_URL;
 const siteOrigin = Astro.site ?? (vercelHost ? new URL(`https://${vercelHost}`) : undefined);
-const canonicalUrl = siteOrigin ? new URL(base, siteOrigin).href : undefined;
-const ogAsset = await getImage({ src: heroData.portrait, format: 'jpeg', width: 1200 });
+const canonicalUrl = siteOrigin ? new URL('/', siteOrigin).href : undefined;
+const ogAsset = await getImage({ src: portraitHero, format: 'jpeg', width: 1200 });
 const ogImageUrl = siteOrigin ? new URL(ogAsset.src, siteOrigin).href : ogAsset.src;
 ---
 
@@ -23,14 +23,14 @@ const ogImageUrl = siteOrigin ? new URL(ogAsset.src, siteOrigin).href : ogAsset.
     <meta name="description" content={siteMeta.description} />
     <meta name="author" content={siteMeta.author} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={siteMeta.title} />
     <meta property="og:description" content={siteMeta.description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={heroData.portraitAlt} />
+    <meta property="og:image:alt" content="Portrait of Rainess Katrina Alombro in a black blazer, smiling" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={siteMeta.title} />
@@ -49,7 +49,7 @@ const ogImageUrl = siteOrigin ? new URL(ogAsset.src, siteOrigin).href : ogAsset.
 
     <nav aria-label="Primary">
       <div class="wrap">
-        <b class="brand">
+        <a class="brand" href="#">
           <span class="ib" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="8" r="4"></circle>
@@ -57,7 +57,7 @@ const ogImageUrl = siteOrigin ? new URL(ogAsset.src, siteOrigin).href : ogAsset.
             </svg>
           </span>
           {siteMeta.brand}
-        </b>
+        </a>
         <ul>
           <li class="nav-pill" aria-hidden="true"></li>
           {

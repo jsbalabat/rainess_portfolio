@@ -1,5 +1,5 @@
 ---
-import { practiceAreasSection, servicesSection } from '../data/portfolio';
+import { practiceAreas, services } from '../data/portfolio';
 ---
 
 <section id="work">
@@ -11,12 +11,15 @@ import { practiceAreasSection, servicesSection } from '../data/portfolio';
           <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path>
         </svg>
       </span>
-      {servicesSection.heading}
+      What I Do for a Legal Team
     </h2>
-    <p class="sub">{servicesSection.subtitle}</p>
+    <p class="sub">
+      Attorney-ready work, delivered with consistent formatting and a clear record of where every
+      task stands.
+    </p>
     <div class="cols">
       {
-        servicesSection.columns.map((col) => (
+        services.map((col) => (
           <div data-tilt>
             <h3 class="ic">
               <span class="ib" aria-hidden="true">
@@ -62,12 +65,15 @@ import { practiceAreasSection, servicesSection } from '../data/portfolio';
           <path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"></path>
         </svg>
       </span>
-      {practiceAreasSection.heading}
+      Practice Areas
     </h2>
-    <p class="sub">{practiceAreasSection.subtitle}</p>
+    <p class="sub">
+      My experience is in Philippine law. I’m learning U.S. procedure and state-specific rules as
+      each role requires.
+    </p>
     <div class="pa2" data-tilt>
       {
-        practiceAreasSection.areas.map((area) => (
+        practiceAreas.map((area) => (
           <div class="pr">
             <h3>{area.title}</h3>
             <ul class="l">

@@ -1,18 +1,34 @@
 ---
 import { ribbonData } from '../data/portfolio';
 
-const repeatCount = [0, 1, 2, 3];
+const halves = [0, 1];
 ---
 
-<div class="ribbon" aria-hidden="true">
+<div class="ribbon" aria-hidden="true" data-anim>
   <div class="band a">
-    <p class="tr">
-      {repeatCount.flatMap(() => ribbonData.trackA).map((item) => <span>{item}</span>)}
-    </p>
+    <div class="tr">
+      {
+        halves.map(() => (
+          <div class="tr-group">
+            {ribbonData.trackA.map((item) => (
+              <span>{item}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
   </div>
   <div class="band b">
-    <p class="tr">
-      {repeatCount.flatMap(() => ribbonData.trackB).map((item) => <span>{item}</span>)}
-    </p>
+    <div class="tr">
+      {
+        halves.map(() => (
+          <div class="tr-group">
+            {ribbonData.trackB.map((item) => (
+              <span>{item}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
   </div>
 </div>

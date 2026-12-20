@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { softwareSection } from '../data/portfolio';
+import { softwareGroups } from '../data/portfolio';
 ---
 
 <section id="software">
@@ -14,11 +14,13 @@ import { softwareSection } from '../data/portfolio';
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
       </span>
-      {softwareSection.heading}
+      Software and Tools
     </h2>
-    <p class="sub">{softwareSection.subtitle}</p>
+    <p class="sub">
+      The platforms I work in every day, from case management to documents and meetings.
+    </p>
     {
-      softwareSection.groups.map((group) => (
+      softwareGroups.map((group) => (
         <>
           <h3 class="grp">{group.title}</h3>
           <div class="tools">

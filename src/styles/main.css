@@ -9,6 +9,7 @@ html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
   scroll-behavior: smooth;
   height: 100%;
+  background: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -17,17 +18,25 @@ html {
   }
 }
 
+/* Fixed radial backdrop layer (avoids iOS Safari background-attachment: fixed zoom bug) */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at -10% 90%, var(--glow1), transparent 70%),
+    radial-gradient(55rem 35rem at 110% 5%, var(--glow2), transparent 70%);
+}
+
 body {
   margin: 0;
-  min-height: 100%;
+  min-height: 100dvh;
   color: var(--ink);
   font: 400 1rem/1.65 "Helvetica Neue", "Inter Tight", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(60rem 40rem at -10% 90%, var(--glow1), transparent 70%),
-    radial-gradient(55rem 35rem at 110% 5%, var(--glow2), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: transparent;
 }
 
 body::before {
@@ -62,6 +71,11 @@ h3 {
   line-height: 1.1;
   margin: 0;
   letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -115,18 +129,24 @@ nav .wrap {
   pointer-events: none;
 }
 
-nav b.brand,
+nav .brand,
 nav ul {
   pointer-events: auto;
 }
 
-nav b.brand {
+nav a.brand {
   display: flex;
   align-items: center;
   gap: 0.65rem;
   font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.15rem 0.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 nav .ib {
@@ -160,32 +180,29 @@ nav li {
   z-index: 1;
 }
 
-nav a {
+nav ul a {
   color: var(--ink);
   text-decoration: none;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
-  display: block;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
-nav a:hover {
-  background: var(--edge);
-}
-
-nav a.active {
-  color: var(--ink);
-}
-
+/* Compositor-only sliding glass pill (transform + opacity only) */
 nav li.nav-pill {
   position: absolute;
   top: 0.3rem;
   bottom: 0.3rem;
   left: 0;
-  width: var(--pill-w, 0px);
-  transform: translate3d(var(--pill-x, 0px), 0, 0);
+  width: 100px;
+  transform-origin: left center;
+  transform: translate3d(var(--pill-x, 0px), 0, 0) scaleX(var(--pill-s, 0));
   border-radius: 999px;
   background: var(--nav-pill);
-  border: 1px solid var(--nav-pill-edge);
+  box-shadow: inset 0 1px 0 var(--nav-pill-edge);
+  border: 0;
   pointer-events: none;
   opacity: 0;
   z-index: 0;
@@ -221,15 +238,16 @@ nav.floated ul {
   backdrop-filter: none;
 }
 
-nav.floated .nav-pill {
+nav.floated li.nav-pill {
   top: 0;
   bottom: 0;
 }
 
-nav.floated b.brand {
+nav.floated a.brand {
   gap: 0.55rem;
-  padding-right: 0.9rem;
+  padding: 0.15rem 0.9rem 0.15rem 0;
   border-right: 1px solid var(--edge);
+  border-radius: 999px 0 0 999px;
   font-size: 1rem;
 }
 
@@ -243,7 +261,7 @@ nav.floated b.brand {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-size: clamp(2.2rem, 7vw, 5.4rem);
   font-weight: 500;
   color: var(--ink);
   background: linear-gradient(100deg, var(--g1) 15%, var(--g2) 95%);
@@ -277,8 +295,11 @@ nav.floated b.brand {
 }
 
 .btn {
-  display: inline-block;
-  padding: 0.85rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.6rem;
   border-radius: 999px;
   font-weight: 500;
   text-decoration: none;
@@ -297,10 +318,6 @@ nav.floated b.brand {
   color: var(--ink);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-}
-
-.btn:hover {
-  filter: brightness(1.1);
 }
 
 figure {
@@ -367,10 +384,16 @@ figure img {
   display: flex;
   width: max-content;
   margin: 0;
-  will-change: transform;
 }
 
-.ribbon .tr span {
+.ribbon .tr-group {
+  display: flex;
+  flex: none;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+
+.ribbon .tr-group span {
   margin-right: 3.2rem;
   flex: none;
 }
@@ -479,6 +502,7 @@ h3.ic .ib svg {
   border: 1px solid var(--edge);
   border-radius: 999px;
   font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
 }
 
 button.row {
@@ -487,10 +511,6 @@ button.row {
   text-align: left;
   cursor: pointer;
   width: 100%;
-}
-
-.row.cert:hover {
-  border-color: var(--soft);
 }
 
 .row .view {
@@ -668,7 +688,7 @@ ul.l li {
 
 .tools {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
   gap: 0.7rem;
 }
 
@@ -732,11 +752,12 @@ label {
 
 select {
   width: 100%;
+  min-height: 44px;
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
   margin: 0;
-  padding: 0.85rem 2.8rem 0.85rem 1.1rem;
+  padding: 0.75rem 2.8rem 0.75rem 1.1rem;
   font: inherit;
   font-size: 1rem;
   background: var(--glass);
@@ -756,6 +777,7 @@ select option {
   line-height: 1.45;
   font-weight: 500;
   letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
 }
 
 .out span {
@@ -772,6 +794,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
 }
 
 th,
@@ -823,7 +846,7 @@ th {
 }
 
 .gt h2 {
-  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-size: clamp(3rem, 9vw, 6.5rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -864,6 +887,10 @@ th {
   align-items: start;
 }
 
+.ci li > div {
+  min-width: 0;
+}
+
 .ci svg {
   color: var(--ink);
   margin-top: 0.2rem;
@@ -885,10 +912,7 @@ th {
   color: var(--muted);
   text-decoration: none;
   border-bottom: 1px solid var(--edge);
-}
-
-.ci a:hover {
-  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .soc {
@@ -927,7 +951,7 @@ th {
 }
 
 .sc h3 {
-  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -953,7 +977,7 @@ dialog {
   border-radius: 1.5rem;
   padding: 1rem;
   width: min(92vw, 50rem);
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
 }
 
@@ -965,7 +989,7 @@ dialog::backdrop {
 
 dialog .bar {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -977,6 +1001,18 @@ dialog .bar b {
   flex: 1 1 14rem;
 }
 
+dialog .bar a,
+dialog .bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+dialog .bar a {
+  padding: 0 0.5rem;
+}
+
 dialog .bar button {
   font: inherit;
   cursor: pointer;
@@ -984,7 +1020,7 @@ dialog .bar button {
   background: var(--btn);
   border: 0;
   border-radius: 999px;
-  padding: 0.5rem 1.2rem;
+  padding: 0.5rem 1.25rem;
   font-weight: 500;
 }
 
@@ -995,6 +1031,10 @@ dialog img {
   margin: 0 auto;
   border-radius: 0.75rem;
   background: #fff;
+}
+
+dialog img[data-loading='true'] {
+  opacity: 0;
 }
 
 /* Pointer-reactive glass glare surface setup */
@@ -1019,7 +1059,67 @@ dialog img {
   z-index: 1;
 }
 
-/* Responsive */
+/* Hover feedback strictly gated to hover-capable pointers (prevents sticky touch hover) */
+@media (hover: hover) {
+  nav ul a:hover {
+    background: var(--edge);
+  }
+
+  nav a.brand:hover {
+    opacity: 0.88;
+  }
+
+  .btn:hover {
+    filter: brightness(1.1);
+  }
+
+  .row.cert:hover {
+    border-color: var(--soft);
+  }
+
+  .ci a:hover {
+    color: var(--ink);
+  }
+}
+
+/* Responsive: Tablet & Small Laptop (52rem - 64rem) */
+@media (max-width: 64rem) {
+  nav .wrap {
+    gap: 0.75rem;
+  }
+
+  nav a.brand {
+    font-size: 0.98rem;
+    gap: 0.5rem;
+  }
+
+  nav ul {
+    gap: 0.1rem;
+    font-size: 0.84rem;
+    padding: 0.25rem;
+  }
+
+  nav ul a {
+    padding: 0.35rem 0.55rem;
+  }
+
+  nav li.nav-pill {
+    top: 0.25rem;
+    bottom: 0.25rem;
+  }
+
+  nav.floated .wrap {
+    padding: 0.3rem 0.45rem 0.3rem 0.9rem;
+    gap: 0.25rem 0.65rem;
+  }
+
+  nav.floated a.brand {
+    padding-right: 0.65rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* Responsive: Mobile (<= 52rem) */
 @media (max-width: 52rem) {
   .hero,
   .two,
@@ -1035,6 +1135,7 @@ dialog img {
 
   figure {
     max-width: 22rem;
+    margin: 0 auto;
   }
 
   .job,
@@ -1053,21 +1154,36 @@ dialog img {
 
   nav .wrap {
     flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   nav ul {
-    border-radius: 1.2rem;
+    border-radius: 999px;
     overflow-x: auto;
     max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  nav ul::-webkit-scrollbar {
+    display: none;
   }
 
   nav li {
     flex: none;
   }
 
+  nav ul a {
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
   nav.floated .wrap {
     flex-wrap: nowrap;
     width: auto;
+    padding: 0.25rem 0.4rem;
   }
 
   nav.floated ul {
@@ -1076,7 +1192,7 @@ dialog img {
     overflow-x: auto;
   }
 
-  nav.floated b.brand {
+  nav.floated a.brand {
     display: none;
   }
 
@@ -1109,22 +1225,88 @@ dialog img {
   }
 }
 
+/* Responsive: Small Phones (<= 34rem / 544px) */
+@media (max-width: 34rem) {
+  .wrap {
+    padding: 0 1.1rem;
+  }
+
+  .hero {
+    padding: 1.5rem 1.1rem 2.5rem;
+    gap: 2rem;
+  }
+
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .row {
+    padding: 1rem 1.15rem;
+  }
+
+  .pa2 {
+    padding: 0.2rem 1.2rem;
+  }
+
+  .grads {
+    grid-template-columns: 1fr;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .tool {
+    gap: 0.6rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .logo {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+}
+
+/* Responsive: Very Narrow Phones (<= 30rem / 480px) */
+@media (max-width: 30rem) {
+  table tr,
+  table th,
+  table td {
+    display: block;
+    width: 100%;
+  }
+
+  table th {
+    border-bottom: 0;
+    padding: 0.7rem 0 0.15rem;
+  }
+
+  table td {
+    padding: 0 0 0.7rem;
+  }
+}
+
 /* Motion & Dynamic Transitions (strictly gated by prefers-reduced-motion) */
 @media (prefers-reduced-motion: no-preference) {
   nav .wrap {
     transition:
-      padding 0.35s ease,
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      box-shadow 0.35s ease,
-      margin 0.35s ease;
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
 
-  .nav-pill {
+  nav li.nav-pill {
     transition:
-      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-      width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.25s ease;
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease;
+  }
+
+  nav ul a,
+  nav a.brand {
+    transition: background-color 160ms ease, opacity 160ms ease;
   }
 
   .row.cert,
@@ -1134,38 +1316,40 @@ dialog img {
   .pa2,
   .btn {
     transition:
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      filter 0.3s ease;
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      filter 180ms ease;
   }
 
-  .row.cert:hover,
-  .tool:hover,
-  .cols > div:hover,
-  .panel:hover {
-    box-shadow: 0 14px 34px -18px var(--glow1);
-  }
+  @media (hover: hover) {
+    .row.cert:hover,
+    .tool:hover,
+    .cols > div:hover,
+    .panel:hover {
+      box-shadow: 0 14px 34px -18px var(--glow1);
+    }
 
-  .btn:hover {
-    transform: translateY(-2px);
+    .btn:hover {
+      transform: translateY(-2px);
+    }
   }
 
   /* Pointer-reactive 3D tilt + specular glare */
   [data-tilt]::before {
-    transition: opacity 0.3s ease;
+    transition: opacity 180ms ease;
   }
 
   [data-tilt].is-tilting {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
-    transition: transform 0.08s linear, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 80ms linear, border-color 180ms ease, box-shadow 180ms ease;
   }
 
   [data-tilt].is-tilting::before {
     opacity: 1;
   }
 
-  /* Scroll-reactive ribbon parallax + marquee */
+  /* Scroll-reactive ribbon parallax + 2x seamless marquee (-50%) */
   .ribbon .a {
     transform: translate3d(calc(var(--ribbon-shift, 0px) * -1), 0, 0) rotate(-2.6deg);
   }
@@ -1175,26 +1359,37 @@ dialog img {
   }
 
   .ribbon .a .tr {
-    animation: mql 70s linear infinite;
+    animation: mql 42s linear infinite;
   }
 
   .ribbon .b .tr {
-    animation: mqr 56s linear infinite;
+    animation: mqr 34s linear infinite;
   }
 
   @keyframes mql {
     to {
-      transform: translateX(-25%);
+      transform: translateX(-50%);
     }
   }
 
   @keyframes mqr {
     from {
-      transform: translateX(-25%);
+      transform: translateX(-50%);
     }
     to {
       transform: none;
     }
+  }
+
+  /* Pause off-screen looping animations when JS observer is active */
+  .js [data-anim],
+  .js [data-anim] .tr {
+    animation-play-state: paused;
+  }
+
+  .js [data-anim].in-view,
+  .js [data-anim].in-view .tr {
+    animation-play-state: running;
   }
 
   /* Scroll reveal */
@@ -1202,8 +1397,8 @@ dialog img {
     opacity: 0;
     transform: translateY(18px);
     transition:
-      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .js .rv.in {
@@ -1265,7 +1460,7 @@ dialog img {
       calc(var(--scroll-y, 0) * -5rem),
       0
     );
-    transition: transform 0.25s ease-out;
+    transition: transform 200ms ease-out;
     animation: dr 24s ease-in-out infinite alternate;
   }
 
@@ -1274,10 +1469,10 @@ dialog img {
     opacity: 0;
     transform: translateY(12px) scale(0.96);
     transition:
-      opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      overlay 0.26s allow-discrete,
-      display 0.26s allow-discrete;
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
   }
 
   dialog[open] {
@@ -1295,9 +1490,9 @@ dialog img {
   dialog::backdrop {
     opacity: 0;
     transition:
-      opacity 0.26s ease,
-      overlay 0.26s allow-discrete,
-      display 0.26s allow-discrete;
+      opacity 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
   }
 
   dialog[open]::backdrop {
@@ -1308,6 +1503,10 @@ dialog img {
     dialog[open]::backdrop {
       opacity: 0;
     }
+  }
+
+  dialog img {
+    transition: opacity 160ms ease;
   }
 
   /* Timezone converter output smooth cross-fade/slide */
@@ -1323,6 +1522,6 @@ dialog img {
   }
 
   .out.out-animate {
-    animation: tz-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: tz-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

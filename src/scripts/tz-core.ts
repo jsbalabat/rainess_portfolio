@@ -16,7 +16,6 @@ export interface TimeZoneParts {
 export interface WorkHoursConversion {
   clientRange: string;
   manilaRange: string;
-  clientOffsetMinutes: number;
 }
 
 export const MANILA_TZ = 'Asia/Manila';
@@ -138,7 +137,6 @@ export function convertWorkHoursToManila(
   return {
     clientRange: `${p.weekday}, 9:00 AM – 5:00 PM`,
     manilaRange,
-    clientOffsetMinutes: getOffsetMinutes(clientTimeZone, referenceDate),
   };
 }
 

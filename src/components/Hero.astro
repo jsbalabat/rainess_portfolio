@@ -1,35 +1,41 @@
 ---
 import { Image } from 'astro:assets';
-import { heroData } from '../data/portfolio';
+import portraitHero from '../assets/portrait-hero.webp';
+import { siteMeta } from '../data/portfolio';
 ---
 
 <div class="wrap hero">
   <div>
-    <h1>
-      {heroData.name}<small>{heroData.subtitle}</small>
+    <h1 data-anim>
+      Rainess Katrina R. Alombro<small>Certified Paralegal (CePL)</small>
     </h1>
-    <p class="lede">{heroData.lede}</p>
+    <p class="lede">
+      I draft pleadings, organize case files, run intake and keep matters moving, for legal teams
+      that work across time zones. Based in Cagayan de Oro, Philippines (UTC+8), open to remote
+      roles.
+    </p>
     <div class="btns">
-      <a class="btn p" href={heroData.primaryCta.href}>{heroData.primaryCta.label}</a>
+      <a class="btn p" href={`mailto:${siteMeta.email}`}>Email me</a>
       <a
         class="btn s"
-        href={heroData.secondaryCta.href}
+        href={siteMeta.linkedinUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
-        {heroData.secondaryCta.label}
+        View LinkedIn
       </a>
     </div>
   </div>
   <figure>
     <Image
-      src={heroData.portrait}
-      alt={heroData.portraitAlt}
+      src={portraitHero}
+      alt="Portrait of Rainess Katrina Alombro in a black blazer, smiling"
       width={960}
       height={960}
       loading="eager"
       fetchpriority="high"
       format="webp"
+      data-anim
     />
   </figure>
 </div>

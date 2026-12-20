@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { educationSection } from '../data/portfolio';
+import logoUp from '../assets/logo-up.png';
+import gradSablay from '../assets/grad-sablay.webp';
+import gradToga from '../assets/grad-toga.webp';
 ---
 
 <section id="education">
@@ -12,44 +14,47 @@ import { educationSection } from '../data/portfolio';
           <path d="M6 11.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path>
         </svg>
       </span>
-      {educationSection.heading}
+      Education
     </h2>
-    <p class="sub">{educationSection.subtitle}</p>
+    <p class="sub">The writing foundation behind my legal drafting and editing.</p>
     <div class="rows">
       <div class="row">
         <div class="cl">
           <span class="logo lg">
             <Image
-              src={educationSection.logo}
-              alt={educationSection.logoAlt}
+              src={logoUp}
+              alt="University of the Philippines seal"
               width={96}
               height={96}
               loading="lazy"
               format="webp"
-              style={`object-fit:contain;padding:${educationSection.logoPadding}`}
+              style="object-fit:contain;padding:.3rem"
             />
           </span>
           <div>
-            <b>{educationSection.degree}</b>
+            <b>Bachelor of Arts in English (Creative Writing)</b>
             <br />
-            <span>{educationSection.institution}</span>
+            <span>University of the Philippines, Magna Cum Laude</span>
           </div>
         </div>
-        <div class="d">{educationSection.date}</div>
+        <div class="d">July 2026</div>
       </div>
     </div>
     <div class="grads">
-      {
-        educationSection.portraits.map((portrait) => (
-          <Image
-            src={portrait.image}
-            alt={portrait.alt}
-            width={760}
-            loading="lazy"
-            format="webp"
-          />
-        ))
-      }
+      <Image
+        src={gradSablay}
+        alt="Rainess in a Filipiniana barong with a University of the Philippines sablay, graduation portrait"
+        width={760}
+        loading="lazy"
+        format="webp"
+      />
+      <Image
+        src={gradToga}
+        alt="Rainess in a black graduation toga with the University of the Philippines medallion, graduation portrait"
+        width={760}
+        loading="lazy"
+        format="webp"
+      />
     </div>
   </div>
 </section>

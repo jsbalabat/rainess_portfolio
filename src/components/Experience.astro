@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { experienceSection } from '../data/portfolio';
+import { experience } from '../data/portfolio';
 ---
 
 <section id="experience">
@@ -12,11 +12,11 @@ import { experienceSection } from '../data/portfolio';
           <path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"></path>
         </svg>
       </span>
-      {experienceSection.heading}
+      Experience
     </h2>
     <div class="rows rows--spaced">
       {
-        experienceSection.entries.map((entry) => (
+        experience.map((entry) => (
           <div class="row row--block" data-tilt>
             <div class="job">
               <div class="cj">
