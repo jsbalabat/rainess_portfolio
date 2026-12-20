@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { experienceSection } from '../data/portfolio';
+---
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="ic">
+      <span class="ib" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="1.5"></rect>
+          <path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"></path>
+        </svg>
+      </span>
+      {experienceSection.heading}
+    </h2>
+    <div class="rows rows--spaced">
+      {
+        experienceSection.entries.map((entry) => (
+          <div class="row row--block" data-tilt>
+            <div class="job">
+              <div class="cj">
+                <span class="logo lg">
+                  <Image
+                    src={entry.logo}
+                    alt={entry.logoAlt}
+                    width={96}
+                    height={96}
+                    loading="lazy"
+                    format="webp"
+                    style={`object-fit:contain;padding:${entry.logoPadding}`}
+                  />
+                </span>
+                <div>
+                  <h3>{entry.company}</h3>
+                  <p>
+                    {entry.role}
+                    <br />
+                    {entry.period}
+                  </p>
+                </div>
+              </div>
+              <div>
+                <ul class="l">
+                  {entry.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

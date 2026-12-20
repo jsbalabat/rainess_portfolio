@@ -1,0 +1,83 @@
+---
+import { practiceAreasSection, servicesSection } from '../data/portfolio';
+---
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="ic">
+      <span class="ib" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path>
+        </svg>
+      </span>
+      {servicesSection.heading}
+    </h2>
+    <p class="sub">{servicesSection.subtitle}</p>
+    <div class="cols">
+      {
+        servicesSection.columns.map((col) => (
+          <div data-tilt>
+            <h3 class="ic">
+              <span class="ib" aria-hidden="true">
+                {col.icon === 'drafting' && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                )}
+                {col.icon === 'research' && (
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                )}
+                {col.icon === 'intake' && (
+                  <svg viewBox="0 0 24 24">
+                    <rect x="5" y="4" width="14" height="17" rx="2" />
+                    <path d="M9 4h6v3H9zM9 12h6M9 16h6" />
+                  </svg>
+                )}
+              </span>
+              {col.title}
+            </h3>
+            <ul class="l">
+              {col.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <h2 class="ic">
+      <span class="ib" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v18M7 21h10M5 7h14"></path>
+          <path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"></path>
+        </svg>
+      </span>
+      {practiceAreasSection.heading}
+    </h2>
+    <p class="sub">{practiceAreasSection.subtitle}</p>
+    <div class="pa2" data-tilt>
+      {
+        practiceAreasSection.areas.map((area) => (
+          <div class="pr">
+            <h3>{area.title}</h3>
+            <ul class="l">
+              {area.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

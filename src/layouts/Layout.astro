@@ -1,0 +1,82 @@
+---
+import { getImage } from 'astro:assets';
+import { heroData, navItems, siteMeta } from '../data/portfolio';
+import '../styles/tokens.css';
+import '../styles/main.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const canonicalUrl = new URL(base, Astro.site);
+const ogAsset = await getImage({ src: heroData.portrait, format: 'jpeg', width: 1200 });
+const ogImageUrl = new URL(ogAsset.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{siteMeta.title}</title>
+    <meta name="description" content={siteMeta.description} />
+    <meta name="author" content={siteMeta.author} />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:title" content={siteMeta.title} />
+    <meta property="og:description" content={siteMeta.description} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta property="og:image:alt" content={heroData.portraitAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteMeta.title} />
+    <meta name="twitter:description" content={siteMeta.description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <nav aria-label="Primary">
+      <div class="wrap">
+        <b class="brand">
+          <span class="ib" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </span>
+          {siteMeta.brand}
+        </b>
+        <ul>
+          <li class="nav-pill" aria-hidden="true"></li>
+          {
+            navItems.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap">{siteMeta.footerText}</div>
+    </footer>
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

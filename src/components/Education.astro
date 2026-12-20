@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { educationSection } from '../data/portfolio';
+---
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="ic">
+      <span class="ib" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 9l10-5 10 5-10 5-10-5z"></path>
+          <path d="M6 11.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path>
+        </svg>
+      </span>
+      {educationSection.heading}
+    </h2>
+    <p class="sub">{educationSection.subtitle}</p>
+    <div class="rows">
+      <div class="row">
+        <div class="cl">
+          <span class="logo lg">
+            <Image
+              src={educationSection.logo}
+              alt={educationSection.logoAlt}
+              width={96}
+              height={96}
+              loading="lazy"
+              format="webp"
+              style={`object-fit:contain;padding:${educationSection.logoPadding}`}
+            />
+          </span>
+          <div>
+            <b>{educationSection.degree}</b>
+            <br />
+            <span>{educationSection.institution}</span>
+          </div>
+        </div>
+        <div class="d">{educationSection.date}</div>
+      </div>
+    </div>
+    <div class="grads">
+      {
+        educationSection.portraits.map((portrait) => (
+          <Image
+            src={portrait.image}
+            alt={portrait.alt}
+            width={760}
+            loading="lazy"
+            format="webp"
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

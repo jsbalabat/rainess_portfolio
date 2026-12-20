@@ -1,0 +1,18 @@
+---
+import { ribbonData } from '../data/portfolio';
+
+const repeatCount = [0, 1, 2, 3];
+---
+
+<div class="ribbon" aria-hidden="true">
+  <div class="band a">
+    <p class="tr">
+      {repeatCount.flatMap(() => ribbonData.trackA).map((item) => <span>{item}</span>)}
+    </p>
+  </div>
+  <div class="band b">
+    <p class="tr">
+      {repeatCount.flatMap(() => ribbonData.trackB).map((item) => <span>{item}</span>)}
+    </p>
+  </div>
+</div>
